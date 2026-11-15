@@ -1,0 +1,1123 @@
+:root {
+  --cream: #f3eee6;        /* limewash: the page */
+  --cream-2: #e8e1d5;      /* a shade darker: picture placeholders, rules on dark */
+  --stone: #2c2823;        /* warm near-black: text */
+  --stone-soft: rgba(44, 40, 35, 0.66);
+  --rule: rgba(44, 40, 35, 0.16);
+  --moss: #55604a;         /* forest: the one accent */
+  --pale: rgba(243, 238, 230, 0.76);
+
+  --display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --pad: clamp(18px, 3.6vw, 64px);
+  --gutter: 10px;          /* the cream margin left around full-screen pictures */
+  --bar-h: 66px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar-h);
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--stone);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 60;
+  padding: 10px 14px;
+  background: var(--stone);
+  color: var(--cream);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* A picture slot. Empty slots say which file they are waiting for. */
+.pic {
+  background: var(--cream-2) center / cover no-repeat;
+}
+
+.pic.is-empty {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  font-family: var(--text);
+  font-size: 0.85rem;
+  color: var(--stone-soft);
+  outline: 1px dashed rgba(44, 40, 35, 0.3);
+  outline-offset: -8px;
+}
+
+.pic.is-empty::after {
+  content: "Add " attr(data-file) " to assets/houses";
+}
+
+/* ---------- Header ---------- */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar-h);
+  padding: 0 calc(var(--pad) + var(--gutter));
+  color: var(--cream);
+  transition: color 400ms ease, background-color 400ms ease;
+}
+
+/* Over the cream page (not over a full-screen picture) the header turns dark. */
+.bar.on-page {
+  background: rgba(243, 238, 230, 0.92);
+  color: var(--stone);
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(16px, 2.6vw, 38px);
+  font-size: 0.92rem;
+}
+
+.nav a {
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+
+.nav a:hover {
+  border-bottom-color: currentColor;
+}
+
+/* ---------- Buttons and links ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.85em 1.7em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--stone);
+  color: var(--cream);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.btn:hover {
+  background: var(--moss);
+}
+
+.btn-light {
+  background: var(--cream);
+  color: var(--stone);
+}
+
+.btn-light:hover {
+  background: #fff;
+}
+
+.text-link {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.95rem;
+}
+
+/* ---------- Shared type ---------- */
+
+.display {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 36ch;
+  color: var(--stone-soft);
+}
+
+.section {
+  padding: clamp(72px, 10vw, 150px) 0;
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 700ms ease, transform 900ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Opening: a small picture grows to fill the screen ---------- */
+
+.opening {
+  height: 100dvh;
+  min-height: 520px;
+  padding: var(--gutter);
+}
+
+.opening-frame {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  color: var(--cream);
+}
+
+.opening-frame .pic,
+.opening-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.js .opening-frame {
+  clip-path: inset(29% 31% 29% 31% round 22px);
+}
+
+.js .opening-frame .pic {
+  transform: scale(1.22);
+}
+
+.js .is-loaded .opening-frame {
+  clip-path: inset(0 round 18px);
+  transition: clip-path 1700ms var(--ease) 350ms;
+}
+
+.js .is-loaded .opening-frame .pic {
+  transform: none;
+  transition: transform 2200ms var(--ease) 350ms;
+}
+
+.opening-shade {
+  background:
+    linear-gradient(to bottom, rgba(44, 40, 35, 0.42), rgba(44, 40, 35, 0) 26%),
+    linear-gradient(to top, rgba(44, 40, 35, 0.66), rgba(44, 40, 35, 0) 46%);
+}
+
+/* The name sits across the picture like a watermark: the house shows through it. */
+.opening-mark {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 13%;
+  font-family: var(--display);
+  font-size: clamp(4.5rem, 20vw, 20rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.opening-mark span:first-child {
+  mix-blend-mode: overlay;
+}
+
+.opening-mark span:last-child {
+  position: absolute;
+  inset: 0;
+  opacity: 0.26;
+}
+
+.opening-copy {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(28px, 5vw, 64px);
+}
+
+.opening-copy h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.opening-copy p {
+  max-width: 34ch;
+  margin-top: 12px;
+  color: var(--pale);
+}
+
+.js .opening-mark,
+.js .opening-copy {
+  opacity: 0;
+}
+
+.js .is-loaded .opening-mark,
+.js .is-loaded .opening-copy {
+  opacity: 1;
+  transition: opacity 1200ms ease 1500ms;
+}
+
+.js .is-loaded .opening-mark {
+  opacity: 0.95;
+}
+
+/* ---------- Statement: darkens word by word ---------- */
+
+.statement {
+  padding: clamp(90px, 14vw, 220px) 0;
+}
+
+.statement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(28px, 6vw, 110px);
+  align-items: start;
+}
+
+.principles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.principles li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.principles h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.principles p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--stone-soft);
+}
+
+.statement-text {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.statement-text .w {
+  opacity: 0.16;
+  transition: opacity 350ms ease;
+}
+
+.statement-text .w.is-lit {
+  opacity: 1;
+}
+
+/* ---------- Slideshow: scrolling fades from one house to the next ---------- */
+
+.show {
+  position: relative;
+  /* one screen to arrive on, one stretch per change of house, then a hold */
+  height: calc(100dvh + (var(--n, 5) - 1) * 90vh + 50vh);
+}
+
+.show-pin {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: var(--gutter);
+}
+
+.show-slides {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--stone);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: var(--o, 0);
+  transform: scale(var(--s, 1));
+  will-change: transform, opacity;
+}
+
+.slide.is-empty {
+  color: var(--pale);
+}
+
+.show-shade {
+  position: absolute;
+  inset: var(--gutter);
+  border-radius: 18px;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(44, 40, 35, 0.4), rgba(44, 40, 35, 0) 24%),
+    linear-gradient(to top, rgba(44, 40, 35, 0.72), rgba(44, 40, 35, 0) 44%);
+}
+
+.show-caption {
+  position: absolute;
+  left: calc(var(--pad) + var(--gutter));
+  bottom: clamp(44px, 6vw, 76px);
+  color: var(--cream);
+  transition: opacity 240ms ease, transform 280ms var(--ease);
+}
+
+.show-caption.is-swapping {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.show-place {
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  color: var(--pale);
+}
+
+.show-caption h2 {
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  line-height: 1;
+}
+
+.show-count {
+  position: absolute;
+  right: calc(var(--pad) + var(--gutter));
+  bottom: clamp(44px, 6vw, 76px);
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+.show-count span:last-child {
+  color: var(--pale);
+}
+
+.show-line {
+  position: absolute;
+  left: calc(var(--pad) + var(--gutter));
+  right: calc(var(--pad) + var(--gutter));
+  bottom: 28px;
+  height: 1px;
+  background: rgba(243, 238, 230, 0.3);
+}
+
+.show-line span {
+  display: block;
+  height: 100%;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- The houses: a row that slides sideways ---------- */
+
+.row-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 48px;
+  padding-top: calc(var(--bar-h) + clamp(14px, 3vh, 40px));
+  padding-bottom: clamp(16px, 3vh, 36px);
+}
+
+.row-head .display {
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+}
+
+.row-viewport {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.row-track {
+  display: flex;
+  gap: clamp(16px, 2.2vw, 34px);
+  margin: 0;
+  padding: 0 var(--pad);
+  list-style: none;
+  will-change: transform;
+}
+
+.house-card {
+  --h: clamp(220px, calc(100dvh - 23rem), 540px);
+  display: block;
+  flex: none;
+  width: calc(var(--h) * 1.3);
+}
+
+.house-card .pic {
+  height: var(--h);
+  border-radius: 14px;
+  transition: transform 600ms var(--ease);
+}
+
+.house-card:hover .pic {
+  transform: scale(0.985);
+}
+
+.house-card h3 {
+  margin-top: 16px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.1;
+}
+
+.house-card p {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--stone-soft);
+}
+
+/* Without the pinned mode (phones, reduced motion) it is a normal swipe strip. */
+.row.is-strip .row-pin {
+  position: static;
+  display: block;
+  height: auto;
+  padding-bottom: clamp(48px, 8vw, 88px);
+}
+
+.row.is-strip .row-head {
+  padding-top: clamp(64px, 10vw, 110px);
+}
+
+.row.is-strip .row-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.row.is-strip .row-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.row.is-strip .house-card {
+  width: min(80vw, 520px);
+  scroll-snap-align: center;
+}
+
+.row.is-strip .house-card .pic {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* ---------- Details: loose pictures drifting in from both sides ---------- */
+
+.collage {
+  padding: clamp(80px, 12vw, 180px) 0 clamp(60px, 9vw, 130px);
+  overflow-x: clip;
+}
+
+.collage .display {
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 4.8vw, 4.4rem);
+}
+
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(12px, 2vw, 28px);
+  row-gap: clamp(40px, 9vh, 110px);
+  margin-top: clamp(40px, 7vw, 100px);
+}
+
+.shard {
+  margin: 0;
+}
+
+/* --p runs 0 to 1 as the picture comes up the screen; --drift moves it a
+   little against the scroll. Both are set by app.js. The picture and its
+   caption move together. */
+.shard-move {
+  opacity: calc(0.15 + 0.85 * var(--p, 1));
+  transform: translate3d(calc((1 - var(--p, 1)) * var(--from, 0vw)), calc(var(--drift, 0) * 1px), 0);
+  will-change: transform, opacity;
+}
+
+.shard .pic {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+}
+
+.shard figcaption {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--stone-soft);
+}
+
+.shard:nth-child(1) { grid-column: 2 / span 4; --from: -16vw; }
+.shard:nth-child(2) { grid-column: 9 / span 3; margin-top: 24vh; --from: 16vw; }
+.shard:nth-child(3) { grid-column: 6 / span 3; --from: 14vw; }
+.shard:nth-child(4) { grid-column: 1 / span 3; margin-top: 8vh; --from: -16vw; }
+.shard:nth-child(5) { grid-column: 8 / span 4; margin-top: -10vh; --from: 16vw; }
+
+/* ---------- House by house: pictures arrive from alternate sides ---------- */
+
+.features {
+  padding: clamp(40px, 7vw, 100px) 0 clamp(40px, 7vw, 100px);
+  overflow-x: clip;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 110px);
+  align-items: center;
+  padding: clamp(36px, 6vw, 90px) 0;
+}
+
+.feature-pic {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  --from: -22vw;
+  opacity: calc(0.12 + 0.88 * var(--p, 1));
+  transform: translate3d(calc((1 - var(--p, 1)) * var(--from)), 0, 0);
+  will-change: transform, opacity;
+}
+
+.feature.is-flip .feature-pic {
+  order: 2;
+  --from: 22vw;
+}
+
+.feature-words {
+  opacity: var(--p, 1);
+  transform: translateY(calc((1 - var(--p, 1)) * 30px));
+}
+
+.feature-place {
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  color: var(--stone-soft);
+}
+
+.feature h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  line-height: 1.02;
+}
+
+.feature-line {
+  max-width: 34ch;
+  margin-top: 14px;
+  color: var(--stone-soft);
+}
+
+.feature-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(20px, 3vw, 40px);
+  margin: 22px 0 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.feature-facts dt {
+  font-size: 0.85rem;
+  color: var(--stone-soft);
+}
+
+.feature-facts dd {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+/* ---------- How it works ---------- */
+
+.how-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 110px);
+  align-items: start;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 8px 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.steps .num {
+  grid-row: span 2;
+  font-family: var(--display);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--moss);
+}
+
+.steps h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.steps p {
+  color: var(--stone-soft);
+}
+
+/* ---------- Enquire ---------- */
+
+.section-dark {
+  background: var(--stone);
+  color: var(--cream);
+}
+
+.section-dark .lede {
+  margin-top: 20px;
+  color: var(--pale);
+}
+
+.enquire-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 6vw, 110px);
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  color: var(--pale);
+}
+
+.optional {
+  opacity: 0.8;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(243, 238, 230, 0.4);
+  border-radius: 0;
+  background: none;
+  color: var(--cream);
+  color-scheme: dark;
+}
+
+.field select option {
+  color: var(--stone);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--cream);
+  box-shadow: 0 1px 0 var(--cream);
+}
+
+.field [aria-invalid="true"] {
+  border-bottom-color: #f0a898;
+}
+
+.field-error {
+  min-height: 1.3em;
+  font-size: 0.85rem;
+  color: #f0a898;
+}
+
+.form .btn {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.form-status {
+  min-height: 1.5em;
+  font-size: 0.92rem;
+  color: var(--pale);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 40px 0;
+  background: var(--stone);
+  border-top: 1px solid rgba(243, 238, 230, 0.16);
+  color: var(--pale);
+  font-size: 0.9rem;
+}
+
+.footer-row {
+  display: grid;
+  grid-template-columns: auto 1fr 1.4fr;
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.footer-mark {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  letter-spacing: 0.3em;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.footer a:hover {
+  color: var(--cream);
+}
+
+/* ---------- House page ---------- */
+
+.house-hero {
+  height: 88dvh;
+  min-height: 460px;
+  padding: var(--gutter);
+}
+
+.house-hero-frame {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  color: var(--cream);
+}
+
+.house-hero-frame .pic,
+.house-hero-frame .opening-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.house-hero-copy {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(28px, 5vw, 60px);
+}
+
+.house-hero-copy p {
+  margin-bottom: 8px;
+  color: var(--pale);
+}
+
+.house-hero-copy h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 7.4rem);
+  line-height: 0.98;
+}
+
+.house-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
+  margin: clamp(40px, 6vw, 80px) 0 0;
+}
+
+.house-facts div {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.house-facts dt {
+  font-size: 0.88rem;
+  color: var(--stone-soft);
+}
+
+.house-facts dd {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.house-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 110px);
+  margin: clamp(48px, 8vw, 120px) 0;
+}
+
+.house-words h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.house-words p {
+  max-width: 48ch;
+  font-size: 1.08rem;
+  color: var(--stone-soft);
+}
+
+.house-words .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 28px;
+}
+
+.house-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  padding: 0 var(--gutter);
+}
+
+.house-gallery .pic {
+  border-radius: 14px;
+}
+
+.house-gallery .pic:first-child {
+  aspect-ratio: 16 / 9;
+}
+
+.house-next {
+  display: block;
+  padding: clamp(56px, 9vw, 130px) 0;
+  text-align: center;
+}
+
+.house-next p {
+  color: var(--stone-soft);
+}
+
+.house-next span {
+  display: inline-block;
+  margin-top: 8px;
+  border-bottom: 1px solid transparent;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+  line-height: 1.05;
+  transition: border-color 200ms ease;
+}
+
+.house-next:hover span {
+  border-bottom-color: currentColor;
+}
+
+.house-missing {
+  padding: calc(var(--bar-h) + 80px) 0 120px;
+}
+
+.house-missing .lede {
+  margin: 16px 0 24px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 860px) {
+  :root {
+    --bar-h: 58px;
+    --gutter: 6px;
+  }
+
+  .nav a:not(:last-child) {
+    display: none;
+  }
+
+  .statement-grid,
+  .how-grid,
+  .enquire-grid,
+  .house-words,
+  .footer-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statement-grid .principles {
+    order: 2;
+  }
+
+  /* Two simple columns; the pictures still come in from their own side. */
+  .collage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+
+  .collage-grid .shard {
+    grid-column: auto;
+    margin-top: 0;
+    --from: -10vw;
+  }
+
+  .collage-grid .shard:nth-child(even) {
+    margin-top: 48px;
+    --from: 10vw;
+  }
+
+  .collage-grid .shard:last-child {
+    grid-column: 1 / -1;
+    width: 64%;
+    margin: 0 auto;
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .feature.is-flip .feature-pic {
+    order: 0;
+  }
+
+  .feature-pic {
+    --from: -14vw;
+  }
+
+  .feature.is-flip .feature-pic {
+    --from: 14vw;
+  }
+
+  .opening-mark {
+    top: 16%;
+  }
+
+  .house-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .house-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .house-gallery .pic:last-child {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .opening-frame,
+  .js .opening-frame .pic,
+  .js .opening-mark,
+  .js .opening-copy,
+  .js [data-reveal] {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
+
+  .js .opening-frame {
+    clip-path: inset(0 round 18px);
+  }
+
+  .statement-text .w {
+    opacity: 1;
+    transition: none;
+  }
+
+  .show-caption {
+    transition: none;
+  }
+}

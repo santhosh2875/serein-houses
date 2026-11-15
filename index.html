@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serein</title>
+  <meta name="description" content="A private list of houses in the hills: cedar, stone and glass, in places that are hard to reach. Five houses, each with its own page.">
+  <meta name="theme-color" content="#f3eee6">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home">
+  <a class="skip" href="#houses">Skip to the houses</a>
+
+  <header class="bar" id="bar">
+    <a class="wordmark" id="brand" href="index.html">SEREIN</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#houses">Houses</a>
+      <a href="#how">How it works</a>
+      <a href="#enquire">Enquire</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Opening: a small picture in the middle of the page grows to fill it -->
+    <section class="opening" id="top">
+      <div class="opening-frame" id="openingFrame">
+        <div class="pic" id="openingPic"></div>
+        <div class="opening-shade" aria-hidden="true"></div>
+        <!-- Two copies of the name: one blended into the picture, one faint on top
+             of it, so the word can still be read where the picture is dark. -->
+        <p class="opening-mark" aria-hidden="true"><span id="openingMark">SEREIN</span><span id="openingMarkSoft">SEREIN</span></p>
+        <div class="opening-copy">
+          <h1 id="openingLine"></h1>
+          <p>Five houses, none of them advertised. Scroll to walk through them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statement: the sentence darkens word by word as it is scrolled -->
+    <section class="statement" id="statement">
+      <div class="wrap statement-grid">
+        <ul class="principles" id="principles"></ul>
+        <p class="statement-text" id="statementText"></p>
+      </div>
+    </section>
+
+    <!-- Slideshow: the page pins and scrolling fades from one house to the next -->
+    <section class="show" id="show" aria-label="The five houses, one at a time">
+      <div class="show-pin">
+        <div class="show-slides" id="showSlides" aria-hidden="true"></div>
+        <div class="show-shade" aria-hidden="true"></div>
+        <div class="show-caption" id="showCaption" aria-live="polite">
+          <p class="show-place" id="showPlace"></p>
+          <h2 id="showName"></h2>
+          <a class="text-link" id="showLink" href="#">View the house</a>
+        </div>
+        <p class="show-count" aria-hidden="true"><span id="showCount">01</span><span id="showTotal"></span></p>
+        <div class="show-line" aria-hidden="true"><span id="showLine"></span></div>
+      </div>
+    </section>
+
+    <!-- Details: loose pictures that drift in from both sides at different speeds -->
+    <section class="collage" id="details" aria-labelledby="collageTitle">
+      <div class="wrap">
+        <h2 class="display" id="collageTitle" data-reveal>The parts you only notice once you live there.</h2>
+      </div>
+      <div class="collage-grid wrap" id="collage"></div>
+    </section>
+
+    <!-- The houses: a row of cards that slides sideways -->
+    <section class="row" id="houses" aria-labelledby="rowTitle">
+      <div class="row-pin">
+        <header class="row-head wrap">
+          <h2 class="display" id="rowTitle">Cabins and stone houses</h2>
+          <p class="lede">Each one has its own page, with the rooms, the land and the price.</p>
+        </header>
+        <div class="row-viewport" id="rowViewport">
+          <ul class="row-track" id="rowTrack"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- House by house: each picture slides in from the left, then the right, in turn -->
+    <section class="features" id="features" aria-label="The houses, one by one">
+      <div class="wrap" id="featureList"></div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" aria-labelledby="howTitle">
+      <div class="wrap how-grid">
+        <h2 class="display" id="howTitle" data-reveal>Three steps, and no open days.</h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </section>
+
+    <!-- Enquire -->
+    <section class="section section-dark" id="enquire" aria-labelledby="enquireTitle">
+      <div class="wrap enquire-grid">
+        <div>
+          <h2 class="display" id="enquireTitle" data-reveal>A quieter way to find a house.</h2>
+          <p class="lede" data-reveal>Tell us a little about what you are looking for. One of us will write back within two days.</p>
+        </div>
+        <form class="form" id="enquireForm" novalidate data-reveal>
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required aria-describedby="fNameErr">
+            <p class="field-error" id="fNameErr"></p>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" required aria-describedby="fEmailErr">
+            <p class="field-error" id="fEmailErr"></p>
+          </div>
+          <div class="field">
+            <label for="fHouse">House</label>
+            <select id="fHouse" name="house">
+              <option value="">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fNote">What are you looking for? <span class="optional">(optional)</span></label>
+            <textarea id="fNote" name="note" rows="3"></textarea>
+          </div>
+          <button class="btn btn-light" type="submit">Send enquiry by email</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p class="footer-mark" id="footMark">SEREIN</p>
+      <p><a id="footEmail"></a><br><a id="footPhone"></a></p>
+      <p class="footer-note">Demo site. The houses, prices and contact details are invented, and the pictures are computer-generated.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

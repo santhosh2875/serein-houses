@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image guide | Serein</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --haze: #eef3f2;
+      --sheet: #ffffff;
+      --ink: #0d1820;
+      --ink-soft: #4a5a63;
+      --line: #cfdad9;
+      --sea: #1c5d6a;
+      --sea-tint: #e0ebea;
+      --dawn: #f1d6a8;
+      --ok: #1f7a55;
+      --display: "Bodoni Moda", "Didot", serif;
+      --text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--haze);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; border-radius: 4px; }
+
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--sea-tint); padding: 0.1em 0.35em; border-radius: 4px; }
+
+    /* ---------- Sticky bar: progress + the one global choice ---------- */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding: 10px clamp(16px, 4vw, 40px);
+      background: rgba(238, 243, 242, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .progress { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 500; }
+    .meter { width: 120px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+    .meter span { display: block; height: 100%; width: 0; background: var(--ok); transition: width 300ms ease; }
+
+    .linkbtn {
+      border: 0; background: none; padding: 0; font: inherit; font-size: 0.9rem;
+      color: var(--sea); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    }
+
+    .mode { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 0.92rem; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--line); }
+    .seg label { position: relative; cursor: pointer; }
+    .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .seg span { display: block; padding: 5px 14px; border-radius: 999px; font-weight: 600; color: var(--ink-soft); }
+    .seg input:checked + span { background: var(--ink); color: var(--haze); }
+    .seg input:focus-visible + span { outline: 2px solid var(--sea); outline-offset: 2px; }
+
+    /* ---------- Page ---------- */
+    main { max-width: 860px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 40px) 80px; }
+
+    h1 { margin: 0 0 0.3em; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.01em; }
+    .lede { margin: 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.05rem; }
+
+    .setting { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; padding: 16px; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; }
+    .setting label { display: grid; gap: 4px; flex: 1 1 200px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+    .setting input { font: inherit; font-size: 1rem; color: var(--ink); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--haze); }
+    .setting p { flex-basis: 100%; margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+    .step { margin-top: clamp(40px, 7vw, 72px); }
+    .step > h2 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+    .step > h2 .num { font-family: var(--display); font-weight: 400; font-size: 2.2rem; color: var(--sea); }
+    .step > p { margin: 0 0 18px; max-width: 66ch; color: var(--ink-soft); }
+
+    /* Model recommendation */
+    .model { padding: 18px 20px; border-radius: 12px; background: var(--ink); color: var(--haze); }
+    .model .label { margin: 0; font-size: 0.85rem; color: rgba(238, 243, 242, 0.7); }
+    .model .name { margin: 2px 0 6px; font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+    .model .name small { margin-left: 8px; font-size: 0.85rem; font-weight: 400; color: rgba(238, 243, 242, 0.7); }
+    .model .why { margin: 0 0 12px; max-width: 64ch; color: rgba(238, 243, 242, 0.86); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .chips li { padding: 4px 11px; border-radius: 999px; background: rgba(241, 214, 168, 0.16); border: 1px solid rgba(241, 214, 168, 0.5); color: var(--dawn); font-size: 0.88rem; font-weight: 500; }
+    .model details { margin-top: 14px; font-size: 0.92rem; }
+    .model summary { cursor: pointer; color: rgba(238, 243, 242, 0.86); }
+    .model details ul { margin: 8px 0 0; padding-left: 1.1em; color: rgba(238, 243, 242, 0.86); }
+    .model details li { margin: 3px 0; }
+    .model details b { color: var(--haze); }
+
+    /* One card per file to generate */
+    .asset { margin-top: 14px; padding: 16px 18px; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; }
+    .asset.is-found { border-color: var(--ok); }
+    .asset-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+    .asset-head h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .status { margin-left: auto; padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: var(--haze); color: var(--ink-soft); border: 1px solid var(--line); }
+    .is-found .status { background: #dff1e8; color: var(--ok); border-color: #a9d6c0; }
+
+    .asset-body { display: flex; gap: 14px; align-items: flex-start; }
+    .prompt { flex: 1; margin: 0; padding: 12px 14px; border-left: 3px solid var(--sea); border-radius: 0 8px 8px 0; background: var(--sea-tint); font-size: 0.95rem; white-space: pre-wrap; }
+    .preview { flex: none; width: 150px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    .preview[hidden] { display: none; }
+
+    .asset-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; font-size: 0.9rem; color: var(--ink-soft); }
+    .copy { border: 0; border-radius: 999px; padding: 7px 16px; background: var(--sea); color: #fff; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .copy:hover { background: #164b56; }
+    .copy.is-done { background: var(--ok); }
+
+    .note { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: #fbf1dc; border: 1px solid #ecd9ae; font-size: 0.93rem; }
+
+    .files { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--ink); color: var(--haze); font-family: var(--mono); font-size: 0.86rem; line-height: 1.7; overflow-x: auto; }
+
+    @media (max-width: 620px) {
+      .bar { position: static; }
+      .mode { margin-left: 0; }
+      .asset-body { flex-direction: column; }
+      .preview { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .meter span { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="progress" aria-live="polite">
+      <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+      <span id="progressText">Checking folder</span>
+      <button class="linkbtn" id="recheck" type="button">Check folder again</button>
+    </div>
+  </div>
+
+  <main>
+    <h1>Fifteen pictures, no video</h1>
+    <p class="lede">
+      Three pictures for each of the five houses: the outside, one room, and one detail. That is
+      everything the site needs. Each card turns green by itself when its file is in
+      <code>assets/houses</code>.
+    </p>
+
+    <div class="model" data-model="main"></div>
+
+    <p class="note">
+      <b>What to check on each picture:</b> the three pictures of a house should look like the same
+      house (same materials and setting). For the outside pictures, keep the house in the middle
+      with open sky above it, because the house name is placed over the bottom-left and the brand
+      name across the top. No people, cars or lettering.
+    </p>
+
+    <div id="houses"></div>
+
+    <section class="step">
+      <h2><span class="num">6</span> Where the files go</h2>
+      <p>Save every download into <code>assets/houses</code> with exactly these names. JPG, PNG or WebP all work. Then open <a href="index.html">the website</a> and reload.</p>
+      <pre class="files">deodar-1.jpg      deodar-2.jpg      deodar-3.jpg
+snowline-1.jpg    snowline-2.jpg    snowline-3.jpg
+riverstone-1.jpg  riverstone-2.jpg  riverstone-3.jpg
+cloud-1.jpg       cloud-2.jpg       cloud-3.jpg
+oak-1.jpg         oak-2.jpg         oak-3.jpg</pre>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const DIR = "assets/houses";
+    const TYPES = ["jpg", "png", "webp", "jpeg"];
+
+    const MODEL = {
+      name: "Nano Banana Pro", by: "Google",
+      why: "Marked Unlimited in your Higgsfield account, so with the Unlimited switch on it costs no credits. Use it for all fifteen pictures so they share one look.",
+      chips: ["Unlimited switch on", "Resolution 2K", "Outside and room: 16:9", "Detail: 4:5", "Room and detail: add the outside picture as reference"],
+      others: [["Seedream 4.5", "Also marked Unlimited. A backup if you don't like a result."]],
+    };
+
+    const LOOK = "Architectural photograph for a design magazine. Natural light, muted earthy colours, a calm and quiet mood. Photorealistic and highly detailed. No people, no cars, no text.";
+    const OUTSIDE = `${LOOK} The house sits in the middle of the frame, with open sky above it and uncluttered ground in the lower left. 16:9.`;
+    const ROOM = (what) => `Use the reference image: this is a room inside the same house, built of the same materials and seen in the same light. ${what} ${LOOK} 16:9.`;
+    const DETAIL = (what) => `Use the reference image: this is a close detail of the same house, in the same materials and light. ${what} ${LOOK} Upright, 4:5.`;
+
+    const HOUSES = [
+      { id: "deodar", name: "Deodar House", place: "Kotgarh, Himachal Pradesh",
+        outside: "A two-storey mountain house of dark cedar timber on a base of grey stone, with a steep slate roof and deep wooden balconies, standing in an apple orchard at the edge of a tall deodar cedar forest in the Himalayan foothills. Late-afternoon sun, with snow peaks faint in the distance.",
+        room: "A double-height living room lined in warm cedar, with a stone fireplace, a long low sofa in undyed linen and a tall window looking onto the orchard and the forest.",
+        detail: "A carved cedar front door standing half open, with slate steps below it and a small brass bell beside it." },
+      { id: "snowline", name: "Snowline House", place: "Gulmarg, Kashmir",
+        outside: "A steep-roofed alpine house of pale stone and blackened timber, half buried in deep snow in a high meadow ringed by snow-laden pine trees. Warm light glows in its windows at blue hour and smoke rises from a stone chimney.",
+        room: "A long glazed gallery along the sunny side of the house, with a stone floor, benches covered in sheepskin, a small iron stove, and deep snow outside the windows.",
+        detail: "A deep window seat set into a thick stone wall, with wool cushions and a folded blanket, looking out at falling snow." },
+      { id: "riverstone", name: "Riverstone House", place: "Tirthan Valley, Himachal Pradesh",
+        outside: "A low house with walls of dry-laid river stone, a grey slate roof and pine-framed windows, on a grassy bank a few steps above a clear, fast mountain river full of boulders. Forested valley sides rise behind it. Soft morning light and a little mist.",
+        room: "A kitchen and dining room lined in pale pine, with a long wooden table, a black iron stove and a wide window onto the river.",
+        detail: "The corner of a dry stone wall where it meets the slate roof, with a copper rain chain hanging down, and the river out of focus behind." },
+      { id: "cloud", name: "Cloud House", place: "Munnar, Kerala",
+        outside: "A long, low single-storey house with a clay-tiled roof and a deep veranda running its whole length, on a steep green tea-plantation slope. A sea of white cloud fills the valley below it and blue hills rise beyond. Early-morning sun.",
+        room: "The long veranda of the house, with cane chairs, a polished red-oxide floor and timber columns, looking out over tea bushes and cloud.",
+        detail: "A pair of old teak window shutters standing open onto mist and tea bushes." },
+      { id: "oak", name: "Oak House", place: "Binsar, Uttarakhand",
+        outside: "A small modern cabin with a dark timber frame and a front wall made entirely of glass, raised on stilts among old oak and rhododendron trees on a ridge. A long line of snow-covered Himalayan peaks runs along the horizon at sunrise.",
+        room: "A bedroom with a low bed facing the glass wall, the snow peaks turning pink at sunrise outside, a plain wooden floor and a small wood stove.",
+        detail: "A narrow timber walkway through oak forest, leading to the cabin's door." },
+    ];
+
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const box = document.querySelector(".model");
+    box.innerHTML =
+      `<p class="label">Model to pick in Higgsfield</p>` +
+      `<p class="name">${esc(MODEL.name)}<small>${esc(MODEL.by)}</small></p>` +
+      `<p class="why">${esc(MODEL.why)}</p>` +
+      `<ul class="chips">${MODEL.chips.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` +
+      `<details><summary>Other options</summary><ul>` +
+      MODEL.others.map(([n, d]) => `<li><b>${esc(n)}</b>: ${esc(d)}</li>`).join("") + `</ul></details>`;
+
+    const cards = [];
+    HOUSES.forEach((h, i) => {
+      const section = document.createElement("section");
+      section.className = "step";
+      section.innerHTML =
+        `<h2><span class="num">${i + 1}</span> ${esc(h.name)}</h2>` +
+        `<p>${esc(h.place)}. Make the outside picture first, then use it as the reference for the other two.</p>`;
+      const shots = [
+        { n: 1, title: "Outside", ratio: "16:9", text: `${h.outside} ${OUTSIDE}` },
+        { n: 2, title: "A room", ratio: "16:9", ref: `${h.id}-1`, text: ROOM(h.room) },
+        { n: 3, title: "A detail", ratio: "4:5", ref: `${h.id}-1`, text: DETAIL(h.detail) },
+      ];
+      shots.forEach((s) => {
+        const file = `${h.id}-${s.n}`;
+        const el = document.createElement("article");
+        el.className = "asset";
+        el.innerHTML =
+          `<div class="asset-head"><h3>${esc(s.title)} (${s.ratio})</h3><span class="status">Not in folder yet</span></div>` +
+          `<div class="asset-body"><p class="prompt"></p><img class="preview" alt="" hidden></div>` +
+          `<div class="asset-foot"><button class="copy" type="button">Copy prompt</button>` +
+          `<span>${s.ref ? `Reference: <code>${esc(s.ref)}</code>. ` : ""}Save as <code>${esc(file)}.jpg</code></span></div>`;
+        el.querySelector(".prompt").textContent = s.text;
+        el.querySelector(".copy").addEventListener("click", (e) => copy(s.text, e.currentTarget));
+        section.append(el);
+        cards.push({ el, file });
+      });
+      document.getElementById("houses").append(section);
+    });
+
+    async function copy(text, button) {
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; }
+      catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.append(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+        ta.remove();
+      }
+      button.textContent = ok ? "Copied" : "Select the text and copy it";
+      button.classList.toggle("is-done", ok);
+      window.setTimeout(() => { button.textContent = "Copy prompt"; button.classList.remove("is-done"); }, 1800);
+    }
+
+    function findStill(file) {
+      return new Promise((resolve) => {
+        const attempt = (n) => {
+          if (n >= TYPES.length) return resolve(null);
+          const url = `${DIR}/${file}.${TYPES[n]}`;
+          const img = new Image();
+          img.onload = () => resolve(url);
+          img.onerror = () => attempt(n + 1);
+          img.src = `${url}?t=${Date.now()}`;
+        };
+        attempt(0);
+      });
+    }
+
+    let run = 0;
+    async function checkFolder() {
+      const mine = ++run;
+      const found = await Promise.all(cards.map((c) => findStill(c.file)));
+      if (mine !== run) return;
+      found.forEach((url, i) => {
+        const card = cards[i];
+        card.el.classList.toggle("is-found", Boolean(url));
+        card.el.querySelector(".status").textContent = url ? "In folder" : "Not in folder yet";
+        const preview = card.el.querySelector(".preview");
+        preview.hidden = !url;
+        if (url) preview.src = url;
+      });
+      const done = found.filter(Boolean).length;
+      document.getElementById("meterFill").style.width = `${(done / cards.length) * 100}%`;
+      document.getElementById("progressText").textContent =
+        done === cards.length ? `All ${cards.length} pictures are in the folder` : `${done} of ${cards.length} pictures in the folder`;
+    }
+
+    document.getElementById("recheck").addEventListener("click", checkFolder);
+    window.addEventListener("focus", checkFolder);
+    checkFolder();
+  })();
+  </script>
+</body>
+</html>

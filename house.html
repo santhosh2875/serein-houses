@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serein</title>
+  <meta name="theme-color" content="#f3eee6">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="house">
+  <a class="skip" href="#details">Skip to the details</a>
+
+  <header class="bar" id="bar">
+    <a class="wordmark" id="brand" href="index.html">SEREIN</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#houses">Houses</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#enquire" id="navEnquire">Enquire</a>
+    </nav>
+  </header>
+
+  <!-- One house. house.js fills this in from the "id" in the page address. -->
+  <main id="house">
+    <section class="house-hero">
+      <div class="house-hero-frame">
+        <div id="heroPic"></div>
+        <div class="opening-shade" aria-hidden="true"></div>
+        <div class="house-hero-copy">
+          <p id="housePlace"></p>
+          <h1 id="houseName"></h1>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" id="details">
+      <dl class="house-facts" id="houseFacts"></dl>
+
+      <div class="house-words">
+        <h2 id="houseLine" data-reveal></h2>
+        <div data-reveal>
+          <p id="houseText"></p>
+          <div class="actions">
+            <a class="btn" id="askLink" href="index.html#enquire">Ask about this house</a>
+            <a class="text-link" href="index.html#houses">See all five houses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="house-gallery">
+      <div id="roomPic" data-reveal></div>
+      <div id="detailPic" data-reveal></div>
+    </div>
+
+    <a class="house-next" id="nextLink" href="#">
+      <p>Next house</p>
+      <span id="nextName"></span>
+    </a>
+  </main>
+
+  <!-- Shown instead when the address does not name a house on the list. -->
+  <main class="house-missing wrap" id="missing" hidden>
+    <h1 class="display">That house is not on the list.</h1>
+    <p class="lede">It may have been sold, or the link may be wrong.</p>
+    <a class="btn" href="index.html#houses">See the five houses</a>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p class="footer-mark" id="footMark">SEREIN</p>
+      <p><a id="footEmail"></a><br><a id="footPhone"></a></p>
+      <p class="footer-note">Demo site. The houses, prices and contact details are invented, and the pictures are computer-generated.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="shared.js"></script>
+  <script src="house.js"></script>
+</body>
+</html>
